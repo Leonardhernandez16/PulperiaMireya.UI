@@ -4,7 +4,7 @@ using System.Text;
 
 namespace PulperiaMireya.DAL.Entities
 {
-    internal class Marca
+    public class Marca
     {
         public int IdMarca { get; set; }
         public string Nombre { get; set; }
