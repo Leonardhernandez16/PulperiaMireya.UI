@@ -43,5 +43,21 @@ namespace PulperiaMireya.UI
         {
             rolServices.RegistrarLista(ListaRolesTemp);
         }
+
+        private void MostrarLista()
+        {
+            ListaRolesTemp.Clear();
+            try
+            {
+                // Hacemos la llamada al servicio 
+                var ListaNueva = rolServices.ObtenerLista();
+                dgvDatos.DataSource = null;
+                dgvDatos.DataSource = ListaNueva;
+            }
+            catch(Exception ex)
+            {
+                m
+            }
+        }
     }
 }

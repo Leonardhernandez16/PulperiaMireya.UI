@@ -29,5 +29,34 @@ namespace PulperiaMireya.BLL.Services
             _repository.RegistrarLista(lista);
         }
 
+        public List<Rol> ObtenerLista()
+        {
+            var lista = _repository.ObtenerLista();
+            if (lista.Count == 0)
+                throw new Exception("No Hay Registros que mostrar");
+            return lista;
+        }
+
+        public void Editar(Rol rol)
+        {
+            if (rol == null)
+                throw new ArgumentNullException(nameof(rol));
+
+            if (rol.IdRol <= 0)
+                throw new Exception("El rol seleccionado no es válido.");
+
+            if (string.IsNullOrWhiteSpace(rol.Nombre))
+                throw new Exception("El nombre del rol no puede estar vacío.");
+
+            _repository.Editar(rol);
+        }
+
+        public void Eliminar(int idRol)
+        {
+            if (idRol <= 0)
+                throw new Exception("El rol seleccionado no es válido.");
+
+            _repository.Eliminar(idRol);
+        }
     }
 }

@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
+﻿    using Microsoft.Data.SqlClient;
 using PulperiaMireya.DAL.Configuration;
 using PulperiaMireya.DAL.Entities;
 using System;
@@ -67,7 +67,7 @@ namespace PulperiaMireya.DAL.Repository
                     {
                         var rol = new Rol()
                         {
-
+                            IdRol = reader["IdRol"].ToString(),
                             Nombre = reader["Nombre"].ToString()
 
                         };
@@ -93,19 +93,37 @@ namespace PulperiaMireya.DAL.Repository
                 {
                     connection.Open();
 
-                    //Personalizar el comando
-                    string sql = "UPDATE Categorias SET NombreCategoria = @Nombre";
+                    string sql = "UPDATE Rol SET Nombre = @Nombre WHERE IdRol = @IdRol";
                     SqlCommand cmd = new SqlCommand(sql, connection);
 
-                    // ASIGNAR VALORES 
-                    cmd.Parameters.AddWithValue("Nombre", rol.Nombre);
-
+                    cmd.Parameters.AddWithValue("@Nombre", rol.Nombre);
+                    cmd.Parameters.AddWithValue("@IdRol", rol.IdRol);
 
                     cmd.ExecuteNonQuery();
 
-
                     connection.Close();
+                }
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
 
+        public void Eliminar(int idRol)
+        {
+            try
+            {
+                using (SqlConnection connection = DBConnection.Connect())
+                {
+                    connection.Open();
+
+                    string sql = "DELETE FROM Rol WHERE IdRol = @IdRol";
+                    SqlCommand cmd = new SqlCommand(sql, connection);
+                    cmd.Parameters.AddWithValue("@IdRol", idRol);
+
+                    cmd.ExecuteNonQuery();
+                    connection.Close();
                 }
             }
             catch (Exception)
