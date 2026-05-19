@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="PulperiaMireya.BLL/PulperiaMireya.BLL.csproj" />
+  <Project Path="PulperiaMireya.DAL/PulperiaMireya.DAL.csproj" />
+  <Project Path="PulperiaMireya.UI/PulperiaMireya.UI.csproj" />
+</Solution>
